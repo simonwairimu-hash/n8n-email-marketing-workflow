@@ -1,0 +1,642 @@
+{
+  "name": "marketing emails",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ebd7f769-e9d5-4515-96eb-2a4b2e507dc1",
+      "name": "When clicking \"Execute Workflow\"",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -400,
+        -128
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Get and prepare Dummy Data",
+        "height": 315.32782904322477,
+        "width": 715.3278290432247
+      },
+      "id": "4a55d703-62d6-455d-926b-97f8240b3267",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -480,
+        -256
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Let GPT do the heavy work\n\nFor the prompt we follow the one-shot'ish principle. Also I've decided to **_NOT_** give the AI the personal data. Keeps it simpler regarding data privacy.\n\nThe AI-Chain will generate a **Headline** and the **Text** for the Email and even **decides** if we should send the user a **Coupon**.",
+        "height": 577.5426854600692,
+        "width": 520.9323109877616
+      },
+      "id": "7601886f-160a-4d56-8f09-8b3d54cc5314",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        544,
+        -688
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## HTML Email-Template without Coupon",
+        "height": 324,
+        "width": 358
+      },
+      "id": "e8926bc7-7b09-4fb4-8af5-98d941c3fff4",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2448,
+        -544
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Make sure we have what we need\nWe do not want to sent empty messages to our customers",
+        "height": 465,
+        "width": 447
+      },
+      "id": "cfd7f707-41ce-4493-8f19-3bc17f4db0f3",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1296,
+        -288
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## HTML Email-Template with Coupon",
+        "height": 330.56011245057107,
+        "width": 369.917435648372
+      },
+      "id": "4271d740-5f5b-4033-9f14-0b2b0f0e777f",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2448,
+        -32
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Mocked: Fake a Coupon Code\nFor a real life scenario add the automated coupon generation here",
+        "height": 330.6656654860422,
+        "width": 319.84249777513367
+      },
+      "id": "f508991c-1358-47f9-b146-f75d47004173",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2080,
+        -32
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "# Documentation\n\nThis Workflow is for the n8n AI / Langchain Competition.\n\nIt solves the Problem: Personalizing marketing emails based on customer purchase history.\n\nI've found it a bit ambiguous and decided to go the \"Convert unhappy customers with a Coupon\"-Route.\n\nSo this workflow utilizes the new LangChain Node for generating personalized E-Mail campaigns and decide if the user might need a coupon to be satisfied. Classic Rebound stuff. \n\nThere is also a Node \"Some Options...\" which can be adjusted to quickly change the direction this Campaign should go.\n\nAdditionally we use n8n to generate the HTML Mails by two different Templates. One with simple text and another for that Coupon handling.\n\n![Image](https://let-the-work-flow.com/logo-64.png)\nEnjoy the Workflow! ❤️ \nhttps://let-the-work-flow.com\n",
+        "height": 566.556517486655,
+        "width": 534.1315466553021
+      },
+      "id": "3231f5a1-6cf8-48ea-937b-25f885b245bc",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -480,
+        -864
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Send the Email to the Customer\n\nAlthough it's cool that n8n allows sending emails via SMPT I would recommend to stick to your newsletter tool for that to keep track of opt-outs and stuff.",
+        "height": 414.15459581943776,
+        "width": 326.9476248855971
+      },
+      "id": "8d7665a1-aa72-4cc9-ac4d-cb93db646c2a",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3248,
+        -416
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "xls",
+        "options": {}
+      },
+      "id": "127b544d-bd34-4843-973e-a87bbcc9412d",
+      "name": "Extract from File",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [
+        48,
+        -128
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8ef766db-4ad1-43c7-b621-8ea3ed0a44b2",
+              "name": "Campaign Target",
+              "type": "string",
+              "value": "Engage the Customer"
+            },
+            {
+              "id": "9f9ce88a-a24a-4a27-8b25-25ee85e730d6",
+              "name": "Flavour",
+              "type": "string",
+              "value": "be friendly and witty but also cool and direct. Critique is valuable and embrace the feedback."
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "975a2a29-3f85-41b3-9d03-0b72d16c3fa9",
+      "name": "Some Options for the Campaign",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        336,
+        -128
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "text": "=Item Purchased: {{ $json['Item Purchased'] }} \nFeedback: {{ $json.Feedback }}\nShould we send a coupon to make the customer happy? Yes/No",
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"required\": [\"Headline\",\"Body\",\"SendCoupon\"],\n  \"properties\": {\n    \"Headline\": {\n      \"type\": \"string\"\n    },\n    \"Body\": {\n      \"type\": \"string\"\n    },\n    \"SendCoupon\": {\n      \"type\": \"boolean\"\n    }\n  }\n}",
+        "options": {
+          "systemPromptTemplate": "=Determine the sentiment of the given product feedback. Then generate a Headline and Text without salutation or any greeting for a personalized Email Campagin after a User gave a product review. If the user seems not happy, tell them that you have a Coupon for them. The User finds the Coupon Code below this E-mail. \nThe target of the campagin: {{ $json['Campaign Target'] }}.\nRemember: {{ $json['Flavour'] }}. Avoid any greeting.\n"
+        }
+      },
+      "id": "fd4c420e-2cf4-4702-9a16-c988faf337ce",
+      "name": "Information Extractor",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "position": [
+        688,
+        -464
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "id": "fe0bad82-4bb6-4970-bf88-3d9188d8f73f",
+      "name": "OpenAI Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        688,
+        -288
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "errorMessage": "Unexpected Langchain Output"
+      },
+      "id": "f03d14ab-e6c3-4a87-9cb5-53882c05ce36",
+      "name": "AI did fail us1",
+      "type": "n8n-nodes-base.stopAndError",
+      "position": [
+        1584,
+        16
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "73989d0e-667f-4227-ab41-4eb1e8c1c10e",
+              "name": "Coupon",
+              "type": "string",
+              "value": "F4k3ItT1llY0uM4k3It"
+            },
+            {
+              "id": "4d86d8c8-1be3-40b0-b4fd-09f9ffc24386",
+              "name": "Coupon Value",
+              "type": "string",
+              "value": "20% of any purchase"
+            },
+            {
+              "id": "f73b8a70-5bf6-45c2-8061-d10f95b199a8",
+              "name": "Coupon Terms",
+              "type": "string",
+              "value": "=Valid until {{ $today.plus({days: 14}).format(\"d. MMM. y\") }} | minimum purchase amount: 20$ "
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "07ec1017-8d05-4c67-9dbc-fe10b7a0107b",
+      "name": "Fake coupon",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2176,
+        112
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "url": "https://let-the-work-flow.com/dummy/n8n-contest-merch.xlsx",
+        "options": {}
+      },
+      "id": "9f9c772e-7f29-4045-a3d9-f1fe9a4e4869",
+      "name": "Download dummy data",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -192,
+        -128
+      ],
+      "typeVersion": 4.2
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "23744485-e7ae-4316-b37b-9e7f27b5ec2c",
+      "name": "AI Output + Prev Data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1136,
+        -128
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "9b4ced26-dd86-4ae4-8f69-6177ec42c827",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "Headline",
+              "rightValue": ""
+            },
+            {
+              "id": "7723102c-43d2-48df-82f6-5bb45ddf615c",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "Body",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4374a490-aa5a-4685-85da-0524a46e29e3",
+      "name": "Is the result valid?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1360,
+        -128
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "967f37a1-a600-46a2-82cf-f340dd3c7a96",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.SendCoupon }}",
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dc816a13-e7b8-4796-9d61-8ecd065ea7a6",
+      "name": "Coupon them or not to Coupon them",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1824,
+        -128
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>{{ $json['Headline'] }}</title>\n</head>\n<body>\n  <div class=\"container\">\n    <img class=\"logo\" src=\"https://img.logoipsum.com/264.svg\"/>\n    <h1>Hey {{ $json['Custome Name'] ? $json['Custome Name']+', ' : '!' }}</h1>\n    <p>{{ $json['Body'] }}</p>\n    \n  <div class=\"footer\">\n   <p>\n    Definitely not a real company Lmt.<br>\n    Also not a real street 123<br>\n    Unreal Town\n   </p>  \n</div> \n </div>\n \n  \n</body>\n</html>\n\n<style>\n.logo {\n  margin-top: 20px;\n }\n.container {\n  background-color: #ffffff;\n  font-family: sans-serif;\n  padding: 16px;\n  border-radius: 8px;\n}\n\nh1 {\n  color: #ff6d5a;\n  font-size: 24px;\n  font-weight: bold;\n  margin-top: 30px;\n}\n\np {\n  color: #606060;\n  line-height: 1.6;\n}\n\nh2 {\n  color: #909399;\n  font-size: 20px;\n  font-weight: bold;\n  padding: 8px;\n}\n\n.footer {\n  margin-top: 30px;\n}\n\n.footer > p {\n    font-size: 14px;\n  color: #ccc;\n }\n\n</style>"
+      },
+      "id": "7653a23f-945d-43ba-a773-340a7cf2d17d",
+      "name": "Html Template for our Email",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        2560,
+        -432
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "3552d4fd-e460-4c64-9d7c-a7d20d47d7be",
+      "name": "The composed E-Mail + Prev Data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2944,
+        -304
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "html": "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>{{ $json.output['Headline'] }}</title>\n</head>\n<body>\n  <div class=\"container\">\n    <img class=\"logo\" src=\"https://img.logoipsum.com/264.svg\"/>\n    <h1>Hey {{ $json['Custome Name'] ? $json['Custome Name']+', ' : '!' }}</h1>\n    <p>{{ $json.output['Body'] }}</p>\n    \n    <div class=\"coupon\">\n        <h3>Here's a Coupon for you!<br>\n        {{ $json['Coupon Value'] }}</h3>\n        <h4 class=\"code\">{{ $json['Coupon'] }}</h4>\n        <p>{{ $json['Coupon Terms'] }}</p>\n    </div>\n  <div class=\"footer\">\n   <p>\n    Definitely not a real company Lmt.<br>\n    Also not a real street 123<br>\n    Unreal Town\n   </p>  \n</div> \n </div>\n \n  \n</body>\n</html>\n\n<style>\n.logo {\n  margin-top: 20px;\n }\n.container {\n  background-color: #ffffff;\n  font-family: sans-serif;\n  padding: 16px;\n  border-radius: 8px;\n}\n\nh1 {\n  color: #ff6d5a;\n  font-size: 24px;\n  font-weight: bold;\n  margin-top: 30px;\n}\n\np {\n  color: #606060;\n  line-height: 1.6;\n}\n\nh2 {\n  color: #909399;\n  font-size: 20px;\n  font-weight: bold;\n  padding: 8px;\n}\n\n.coupon {\n  background: #ff6d5a;\n  color: #fff;\n  padding: 20px;\n}\n.coupon p {\n  color: #fff;\n}\n  \n.coupon .code {\n  font-weight: bold;\n  font-size: 24px;\n  font-family: monospace;\n }\n\n.footer {\n  margin-top: 30px;\n}\n\n.footer > p {\n    font-size: 14px;\n  color: #ccc;\n }\n\n</style>"
+      },
+      "id": "730f02b8-17e7-4785-b7f2-d3b562b9cac1",
+      "name": "Html Template for our Email with a Coupon",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        2560,
+        112
+      ],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "0d7d097c-5be9-464d-8efe-b4e523615e2d",
+      "name": "The composed E-Mail with Coupon + Prev Data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2944,
+        -128
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "fromEmail": "n8n@myemail.com",
+        "toEmail": "={{ $json.Email }}",
+        "subject": "={{ $json.output.Headline }}",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "9389e444-6935-41b9-941a-be12a37d40ec",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        3344,
+        -208
+      ],
+      "webhookId": "a155d7b3-39b1-4a96-adc5-4f8e984506ec",
+      "typeVersion": 2.1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Fake coupon": {
+      "main": [
+        [
+          {
+            "node": "Html Template for our Email with a Coupon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Some Options for the Campaign",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download dummy data": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is the result valid?": {
+      "main": [
+        [
+          {
+            "node": "Coupon them or not to Coupon them",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI did fail us1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Output + Prev Data": {
+      "main": [
+        [
+          {
+            "node": "Is the result valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor": {
+      "main": [
+        [
+          {
+            "node": "AI Output + Prev Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Html Template for our Email": {
+      "main": [
+        [
+          {
+            "node": "The composed E-Mail + Prev Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Some Options for the Campaign": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Output + Prev Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "The composed E-Mail + Prev Data": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking \"Execute Workflow\"": {
+      "main": [
+        [
+          {
+            "node": "Download dummy data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Coupon them or not to Coupon them": {
+      "main": [
+        [
+          {
+            "node": "Html Template for our Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "The composed E-Mail + Prev Data",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Fake coupon",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "The composed E-Mail with Coupon + Prev Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Html Template for our Email with a Coupon": {
+      "main": [
+        [
+          {
+            "node": "The composed E-Mail with Coupon + Prev Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "The composed E-Mail with Coupon + Prev Data": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "53d4d066-b836-43f4-95f2-aa2f015ca02e",
+  "meta": {
+    "instanceId": "558d88703fb65b2d0e44613bc35916258b0f0bf983c5d4730c00c424b77ca36a"
+  },
+  "id": "pBB7Og1MKxMNoh1E",
+  "tags": []
+}
